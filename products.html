@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Inventory System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <div class="sidebar-heading border-bottom">
+                <i class="fas fa-carrot me-2"></i>Grocery Store
+            </div>
+            <div class="list-group list-group-flush my-3">
+                <a href="../index.html"
+                    class="list-group-item list-group-item-action bg-transparent second-text fw-bold">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="products.html"
+                    class="list-group-item list-group-item-action bg-transparent second-text active">
+                    <i class="fas fa-box-open me-2"></i>Products
+                </a>
+                <a href="stock.html" class="list-group-item list-group-item-action bg-transparent second-text fw-bold">
+                    <i class="fas fa-clipboard-list me-2"></i>Stock
+                </a>
+                <a href="suppliers.html"
+                    class="list-group-item list-group-item-action bg-transparent second-text fw-bold">
+                    <i class="fas fa-truck me-2"></i>Suppliers
+                </a>
+                <a href="purchases.html"
+                    class="list-group-item list-group-item-action bg-transparent second-text fw-bold">
+                    <i class="fas fa-shopping-cart me-2"></i>Purchases
+                </a>
+                <a href="sales.html" class="list-group-item list-group-item-action bg-transparent second-text fw-bold">
+                    <i class="fas fa-file-invoice-dollar me-2"></i>Sales
+                </a>
+                <a href="reports.html"
+                    class="list-group-item list-group-item-action bg-transparent second-text fw-bold">
+                    <i class="fas fa-chart-line me-2"></i>Reports
+                </a>
+                <a href="../login.html"
+                    class="list-group-item list-group-item-action bg-transparent text-danger fw-bold">
+                    <i class="fas fa-power-off me-2"></i>Logout
+                </a>
+            </div>
+        </div>
+        <!-- /#sidebar-wrapper -->
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light py-3 px-4 border-bottom">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-align-left primary-text fs-4 me-3" id="sidebarToggle" style="cursor: pointer;"></i>
+                    <h2 class="fs-2 m-0">Products</h2>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item me-3">
+                            <div class="input-group search-nav">
+                                <input type="text" class="form-control" placeholder="Search products...">
+                                <button class="btn btn-outline-secondary" type="button"><i
+                                        class="fas fa-search"></i></button>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle second-text fw-bold" href="#" id="navbarDropdown"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user me-2"></i>Admin
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                                <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+                                <li><a class="dropdown-item" href="../login.html">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4">
+                <!-- Category Filter Section -->
+                <div class="row mt-4 mb-2">
+                    <div class="col-12">
+                        <div class="category-filter-scroll">
+                            <div class="category-badge active" data-category="all">
+                                <i class="fas fa-list"></i> All Items
+                            </div>
+                            <div class="category-badge" data-category="Fruits & Vegetables">
+                                <i class="fas fa-apple-whole"></i> Fruits & Veg
+                            </div>
+                            <div class="category-badge" data-category="Dairy & Eggs">
+                                <i class="fas fa-egg"></i> Dairy & Eggs
+                            </div>
+                            <div class="category-badge" data-category="Bakery">
+                                <i class="fas fa-bread-slice"></i> Bakery
+                            </div>
+                            <div class="category-badge" data-category="Beverages">
+                                <i class="fas fa-wine-glass"></i> Beverages
+                            </div>
+                            <div class="category-badge" data-category="Snacks">
+                                <i class="fas fa-cookie"></i> Snacks
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row my-4">
+                    <div class="col-md-12 d-flex justify-content-between align-items-center">
+                        <h3 class="fs-4 mb-3">Product List</h3>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                            <i class="fas fa-plus me-2"></i>Add Product
+                        </button>
+                    </div>
+                    <div class="col">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover bg-white rounded">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">ID</th>
+                                                <th scope="col">Name</th>
+                                                <th scope="col">Category</th>
+                                                <th scope="col">Price</th>
+                                                <th scope="col">Quantity</th>
+                                                <th scope="col">Supplier</th>
+                                                <th scope="col">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row">P001</th>
+                                                <td>Red Apples (1kg)</td>
+                                                <td>Fruits & Vegetables</td>
+                                                <td>$2.50</td>
+                                                <td>150</td>
+                                                <td>Fresh Farms Ltd</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary me-1"><i
+                                                            class="fas fa-edit"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger"><i
+                                                            class="fas fa-trash"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">P002</th>
+                                                <td>Whole Milk (1L)</td>
+                                                <td>Dairy & Eggs</td>
+                                                <td>$1.80</td>
+                                                <td>50</td>
+                                                <td>Dairy Best Co.</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary me-1"><i
+                                                            class="fas fa-edit"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger"><i
+                                                            class="fas fa-trash"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">P003</th>
+                                                <td>Cheddar Cheese</td>
+                                                <td>Dairy & Eggs</td>
+                                                <td>$5.00</td>
+                                                <td>30</td>
+                                                <td>Dairy Best Co.</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary me-1"><i
+                                                            class="fas fa-edit"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger"><i
+                                                            class="fas fa-trash"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">P004</th>
+                                                <td>Brown Bread</td>
+                                                <td>Bakery</td>
+                                                <td>$3.00</td>
+                                                <td>20</td>
+                                                <td>Golden Bakery</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary me-1"><i
+                                                            class="fas fa-edit"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger"><i
+                                                            class="fas fa-trash"></i></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /#page-content-wrapper -->
+
+    <!-- Add Product Modal -->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addProductModalLabel">Add New Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="productName" class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="productName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productCategory" class="form-label">Category</label>
+                            <select class="form-select" id="productCategory">
+                                <option selected>Choose...</option>
+                                <option value="1">Fruits & Vegetables</option>
+                                <option value="2">Dairy & Eggs</option>
+                                <option value="3">Bakery</option>
+                                <option value="4">Beverages</option>
+                                <option value="5">Snacks</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="productPrice" class="form-label">Price</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" id="productPrice" step="0.01">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="productQuantity" class="form-label">Initial Quantity</label>
+                                <input type="number" class="form-control" id="productQuantity">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productSupplier" class="form-label">Supplier</label>
+                            <input type="text" class="form-control" id="productSupplier">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save Product</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/script.js"></script>
+    <script>
+        // Category Filtering Logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const badges = document.querySelectorAll('.category-badge');
+            const rows = document.querySelectorAll('table tbody tr');
+
+            badges.forEach(badge => {
+                badge.addEventListener('click', function () {
+                    // Update active class
+                    badges.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const selectedCategory = this.getAttribute('data-category');
+
+                    rows.forEach(row => {
+                        const categoryCell = row.cells[2].textContent.trim();
+
+                        if (selectedCategory === 'all' || categoryCell === selectedCategory) {
+                            row.style.display = '';
+                            row.classList.add('animate__animated', 'animate__fadeIn');
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

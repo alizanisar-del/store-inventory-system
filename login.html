@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Grocery Store Inventory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .login-header h3 {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control {
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .btn-login {
+            border-radius: 50px;
+            padding: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <div class="login-header">
+            <i class="fas fa-carrot"></i>
+            <h3>Grocery Store Admin</h3>
+            <p class="text-muted">Please sign in to continue</p>
+        </div>
+        <form action="index.html">
+            <div class="mb-4">
+                <input type="email" class="form-control" placeholder="Email Address" required value="admin@example.com">
+            </div>
+            <div class="mb-4">
+                <input type="password" class="form-control" placeholder="Password" required value="password">
+            </div>
+            <div class="mb-4 d-flex justify-content-between align-items-center">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label text-muted" for="rememberMe" style="font-size: 0.9rem;">
+                        Remember me
+                    </label>
+                </div>
+                <a href="#" class="text-decoration-none" style="font-size: 0.9rem;">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 btn-login shadow">SIGN IN</button>
+        </form>
+        <div class="text-center mt-4">
+            <p class="text-muted" style="font-size: 0.9rem;">Don't have an account? <a href="#"
+                    class="text-decoration-none">Contact Support</a></p>
+        </div>
+    </div>
+
+</body>
+
+</html>
